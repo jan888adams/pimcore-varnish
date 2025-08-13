@@ -47,7 +47,13 @@ class InvalidateMessageHandler
             }
 
             foreach ($dependencies->getRequiredBy() as $required) {
-                $this->elementHelper->invalidate($required);
+                if (!isset($required['id'], $required['type'])) {
+                    continue;
+                }
+
+                $requiredElement = Service::getElementById($required['type'], $required['id']);
+
+                $this->elementHelper->invalidate($requiredElement);
             }
         }
     }
